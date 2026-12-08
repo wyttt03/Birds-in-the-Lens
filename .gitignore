@@ -73,3 +73,28 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets8.resource
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets8.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets7.resource
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets7.assets.resS
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets7.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets6.resource
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets6.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets5.assets.resS
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets5.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets4.resource
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets4.assets.resS
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets4.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets3.resource
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets3.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets2.resource
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets2.assets.resS
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets2.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets1.resource
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets1.assets.resS
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets1.assets
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets0.assets.resS
+TakeAShot\!/TakeAShot\!/Take a Shot_Data/sharedassets0.assets
+*.exe
+*.dll
+*.resS

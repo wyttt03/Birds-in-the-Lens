@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 #if ENABLE_INPUT_SYSTEM
@@ -10,26 +11,28 @@ public class BirdBookUI : MonoBehaviour
     [Header("Book UI")]
     [SerializeField] private Button bookButton;
     [SerializeField] private Image buttonIcon;
-    [SerializeField] private Text buttonLabel;
     [SerializeField] private GameObject bookPages;
+
+    [Header("Button Sprites")]
+    [SerializeField] private Sprite closedBookSprite;
+    [SerializeField] private Sprite openBookSprite;
 
     [Header("Audio")]
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip openClip;
     [SerializeField] private AudioClip closeClip;
 
-    [Header("Button Sprites")]
-    [SerializeField] private Sprite closedBookSprite;
-    [SerializeField] private Sprite openBookSprite;
-
     [Header("Gameplay Controls")]
     [Tooltip("Assign gameplay input scripts that must stop while the book is open.")]
     [SerializeField] private MonoBehaviour[] gameplayControls;
 
+    [Header("Events")]
+    public UnityEvent onBookOpened;
+    public UnityEvent onBookClosed;
+
     private bool isOpen;
     private bool initialized;
     private bool[] previousControlStates;
-
     private CursorLockMode previousCursorLockState;
     private bool previousCursorVisibility;
 
@@ -39,22 +42,15 @@ public class BirdBookUI : MonoBehaviour
     {
         if (bookButton == null || bookPages == null)
         {
-            Debug.LogError(
-                "Assign the book button and book pages.",
-                this
-            );
-
+            Debug.LogError("Assign the book button and book pages.", this);
             enabled = false;
             return;
         }
 
-        previousControlStates = new bool[
-            gameplayControls != null ? gameplayControls.Length : 0
-        ];
+        previousControlStates = new bool[gameplayControls != null ? gameplayControls.Length : 0];
 
-        isOpen = false;
         bookPages.SetActive(false);
-        UpdateButtonAppearance();
+        UpdateButtonIcon();
 
         bookButton.onClick.AddListener(ToggleBook);
         initialized = true;
@@ -79,30 +75,19 @@ public class BirdBookUI : MonoBehaviour
         {
             CloseBook();
             PlaySfx(closeClip);
+            onBookClosed?.Invoke();
         }
         else
         {
             OpenBook();
             PlaySfx(openClip);
-        }
-    }
-
-    private void PlaySfx(AudioClip clip)
-    {
-        if (sfxSource != null && clip != null)
-        {
-            sfxSource.PlayOneShot(clip);
+            onBookOpened?.Invoke();
         }
     }
 
     private void OpenBook()
     {
-        if (isOpen)
-        {
-            return;
-        }
-
-        // Save cursor state before disabling gameplay scripts.
+        // Save the cursor state before the gameplay scripts are disabled.
         previousCursorLockState = Cursor.lockState;
         previousCursorVisibility = Cursor.visible;
 
@@ -122,7 +107,7 @@ public class BirdBookUI : MonoBehaviour
         }
 
         bookPages.SetActive(true);
-        UpdateButtonAppearance();
+        UpdateButtonIcon();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -130,11 +115,6 @@ public class BirdBookUI : MonoBehaviour
 
     private void CloseBook()
     {
-        if (!isOpen)
-        {
-            return;
-        }
-
         isOpen = false;
 
         if (bookPages != null)
@@ -154,37 +134,36 @@ public class BirdBookUI : MonoBehaviour
             control.enabled = previousControlStates[i];
         }
 
-        UpdateButtonAppearance();
+        UpdateButtonIcon();
 
         Cursor.lockState = previousCursorLockState;
         Cursor.visible = previousCursorVisibility;
     }
 
-    private void UpdateButtonAppearance()
+    private void UpdateButtonIcon()
     {
-        Sprite currentSprite = isOpen
-            ? openBookSprite
-            : closedBookSprite;
-
-        if (buttonIcon != null)
+        if (buttonIcon == null)
         {
-            buttonIcon.sprite = currentSprite;
-            buttonIcon.enabled = currentSprite != null;
+            return;
         }
 
-        if (buttonLabel != null)
+        Sprite currentSprite = isOpen ? openBookSprite : closedBookSprite;
+        buttonIcon.sprite = currentSprite;
+        buttonIcon.enabled = currentSprite != null;
+    }
+
+    private void PlaySfx(AudioClip clip)
+    {
+        if (sfxSource != null && clip != null)
         {
-            buttonLabel.text = isOpen
-                ? "Close Book [B]"
-                : "Open Book [B]";
+            sfxSource.PlayOneShot(clip);
         }
     }
 
     private bool WasBookKeyPressed()
     {
 #if ENABLE_INPUT_SYSTEM
-        return Keyboard.current != null &&
-               Keyboard.current.bKey.wasPressedThisFrame;
+        return Keyboard.current != null && Keyboard.current.bKey.wasPressedThisFrame;
 #else
         return Input.GetKeyDown(KeyCode.B);
 #endif
@@ -192,7 +171,8 @@ public class BirdBookUI : MonoBehaviour
 
     private void OnDisable()
     {
-        if (initialized)
+        // Restores the controls and the cursor if this script is switched off while open.
+        if (initialized && isOpen)
         {
             CloseBook();
         }
