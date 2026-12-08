@@ -806,11 +806,11 @@ RectTransform:
   - {fileID: 1470687095}
   m_Father: {fileID: 1465220068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1676, y: -30}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 24, y: -30}
   m_SizeDelta: {x: 220, y: 90}
-  m_Pivot: {x: 1, y: 1}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &153197354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1632,11 +1632,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 153197353}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 18, y: -55}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 23, y: 7}
   m_SizeDelta: {x: 64, y: 64}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &299209783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7740,7 +7740,6 @@ RectTransform:
   m_Children:
   - {fileID: 862753231}
   - {fileID: 1709006445}
-  - {fileID: 1801921165}
   - {fileID: 153197353}
   - {fileID: 1037534364}
   - {fileID: 2031904400}
@@ -9508,16 +9507,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1801921164}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1465220068}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 960, y: 540}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1801921166
@@ -11737,6 +11736,7 @@ SceneRoots:
   - {fileID: 2043579978}
   - {fileID: 320658990}
   - {fileID: 842070254}
+  - {fileID: 1801921165}
   - {fileID: 1465220068}
   - {fileID: 746889607}
   - {fileID: 89551057}
